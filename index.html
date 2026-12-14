@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#9f202b" />
+  <title>A Little Birthday World for Ganesh ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="paper-noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Birthday home" data-go="welcome">♥ <span>FOR GANESH</span></a>
+    <div class="top-actions">
+      <span class="date-tag">14 · 12 · 2026</span>
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="Open birthday song">♫ <span id="musicLabel">Play our song</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcome -->
+    <section class="screen active" id="welcome">
+      <div class="scrap-card welcome-card">
+        <div class="tape tape-left"></div><div class="tape tape-right"></div>
+        <p class="eyebrow">A tiny surprise, made with love</p>
+        <div class="doodle-heart">♥</div>
+        <h1>I made something<br><em>special for you, baby!</em></h1>
+        <p class="hand-note">Do you wanna see it?</p>
+        <div class="button-row">
+          <button class="btn btn-red" data-go="password">YES, SHOW ME ♥</button>
+          <button class="btn btn-outline" data-go="nope">NO 🙈</button>
+        </div>
+        <p class="tiny-note">P.S. There is no escaping this much love.</p>
+      </div>
+      <span class="floating flower flower-one">✿</span><span class="floating flower flower-two">✿</span>
+    </section>
+
+    <!-- Funny no -->
+    <section class="screen" id="nope">
+      <div class="scrap-card centered-card">
+        <div class="character" aria-hidden="true">🐥</div>
+        <p class="eyebrow">Excuse me?!</p>
+        <h1>HOW DARE YOU?!</h1>
+        <p class="hand-note">You can't say NO to me, baby!</p>
+        <p>There is a whole birthday surprise waiting for you.</p>
+        <button class="btn btn-red" data-go="welcome">OKAY, I'LL LOOK ♥</button>
+      </div>
+    </section>
+
+    <!-- Password -->
+    <section class="screen" id="password">
+      <div class="password-layout">
+        <div class="heart-lock">♥<small>SECRET</small></div>
+        <div class="password-card">
+          <p class="eyebrow light">TOP SECRET · JUST FOR YOU</p>
+          <h1>Only my favourite<br>person knows this.</h1>
+          <p class="muted-light">Enter our special 4-digit date to unlock your surprise.</p>
+          <div class="pin-display" id="pinDisplay" aria-label="Password entry">
+            <span>_</span><span>_</span><span>_</span><span>_</span>
+          </div>
+          <div class="keypad" id="keypad">
+            <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
+            <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
+            <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
+            <button class="key-muted" data-action="clear">CLEAR</button><button data-digit="0">0</button><button class="key-muted" data-action="back">⌫</button>
+          </div>
+          <p class="password-hint">A little hint: the date you should remember. ♡</p>
+          <p class="error-message" id="passwordError" role="alert"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wrong password -->
+    <section class="screen" id="wrong">
+      <div class="scrap-card centered-card">
+        <div class="wrong-mark">✕</div>
+        <h1>WRONG PASSCODE!</h1>
+        <p class="hand-note">Aiyooo, baby! Try one more time.</p>
+        <p>Think of our special date. You can do this!</p>
+        <button class="btn btn-red" data-go="password">TRY AGAIN ♥</button>
+      </div>
+    </section>
+
+    <!-- Unlocked -->
+    <section class="screen" id="unlocked">
+      <div class="scrap-card centered-card">
+        <div class="big-heart">♥</div>
+        <p class="eyebrow">PASSWORD ACCEPTED</p>
+        <h1>Of course you know it,<br><em>my baby!</em></h1>
+        <p class="hand-note">Welcome to your little birthday world, Ganesh.</p>
+        <button class="btn btn-red" data-go="birthday">LET'S CELEBRATE ♥</button>
+      </div>
+    </section>
+
+    <!-- Birthday intro -->
+    <section class="screen" id="birthday">
+      <div class="scrap-card centered-card">
+        <div class="cake-emoji">🎂</div>
+        <p class="eyebrow">14 December 2026</p>
+        <h1>HAPPY BIRTHDAY,<br><em>GANESH!</em></h1>
+        <p class="hand-note">Today is all about you, baby.</p>
+        <p>May your day be full of happiness, laughter, love and everything your heart wishes for.</p>
+        <button class="btn btn-red" data-go="gifts">OPEN YOUR GIFTS 🎁</button>
+      </div>
+    </section>
+
+    <!-- Gift selection -->
+    <section class="screen" id="gifts">
+      <div class="section-heading">
+        <p class="eyebrow">A little something from me</p>
+        <h1>Three gifts. <em>All my love.</em></h1>
+        <p>Each gift has a little piece of my heart. Choose one, baby.</p>
+      </div>
+      <div class="gift-grid">
+        <button class="gift-card" data-gift="wish"><span class="gift-emoji">🎁</span><strong>Gift no. 1</strong><small>A wish for you</small></button>
+        <button class="gift-card" data-gift="memories"><span class="gift-emoji">🎀</span><strong>Gift no. 2</strong><small>Our little world</small></button>
+        <button class="gift-card" data-gift="letter"><span class="gift-emoji">💌</span><strong>Gift no. 3</strong><small>A letter for you</small></button>
+      </div>
+      <div class="gift-content" id="giftContent" hidden>
+        <button class="close-gift" id="closeGift" aria-label="Close gift">×</button>
+        <p class="eyebrow" id="giftEyebrow">GIFT NO. 1</p>
+        <h2 id="giftTitle">A wish for you</h2>
+        <div id="giftBody"></div>
+      </div>
+      <div class="center-actions"><button class="btn btn-outline" data-go="memories">SEE OUR MEMORIES →</button></div>
+    </section>
+
+    <!-- Memories -->
+    <section class="screen" id="memories">
+      <div class="section-heading">
+        <p class="eyebrow">Little moments, big feelings</p>
+        <h1>Our <em>memory lane.</em></h1>
+        <p>Some of my favourite moments of us and you, kept right here.</p>
+      </div>
+      <div class="memory-grid" id="memoryGrid">
+        <label class="memory-slot"><input type="file" accept="image/*"><img src="images/memory-1.jpg" alt="Ganesh smiling by the white garden gate"></label>
+        <label class="memory-slot"><input type="file" accept="image/*"><img src="images/memory-2.jpg" alt="Ganesh smiling on a tree-lined street"></label>
+        <label class="memory-slot"><input type="file" accept="image/*"><img src="images/memory-3.jpg" alt="Together in front of the yellow and white geometric wall"></label>
+        <label class="memory-slot"><input type="file" accept="image/*"><img src="images/memory-4.jpg" alt="Close-up selfie together in warm sunlight"></label>
+        <label class="memory-slot"><input type="file" accept="image/*"><img src="images/memory-5.jpg" alt="Ganesh outdoors in his dark blue shirt"></label>
+        <label class="memory-slot"><input type="file" accept="image/*"><img src="images/memory-6.jpg" alt="Ganesh sitting on a white Yamaha R15 bike in traditional mundu"></label>
+      </div>
+      <p class="upload-tip">Tip: all six photos are saved permanently in the <code>images</code> folder. Click any frame if you ever want to swap in another photo from your device.</p>
+      <div class="center-actions"><button class="btn btn-red" data-go="letter">READ MY LETTER 💌</button></div>
+    </section>
+
+    <!-- Love letter -->
+    <section class="screen" id="letter">
+      <div class="letter-paper">
+        <div class="letter-stamp">♥</div>
+        <p class="eyebrow">Opened with love</p>
+        <h1>To my dearest <em>Ganesh,</em></h1>
+        <div class="letter-copy">
+          <p>Happy Birthday, my love! ❤️</p>
+          <p>I don't know how to put all my feelings into words, but I want you to know how special you are to me.</p>
+          <p>Thank you for being part of my life. Your smile makes my days brighter, and the little moments we share mean more to me than you know.</p>
+          <p>I wish you success, happiness, good health and endless reasons to smile. Keep chasing your dreams, baby. I will always be cheering for you.</p>
+          <p>Today, I celebrate you — your heart, your smile, your dreams and everything that makes you YOU.</p>
+          <p>I love you so much, baby. Here's to many more memories together. ❤️</p>
+        </div>
+        <p class="signature">With all my love,<br>Your girl 💋</p>
+      </div>
+      <div class="center-actions"><button class="btn btn-red" data-go="netflix">ONE LAST SURPRISE →</button></div>
+    </section>
+
+    <!-- Netflix -->
+    <section class="screen netflix-screen" id="netflix">
+      <div class="streaming">
+        <div class="stream-hero" id="streamHero">
+          <div class="stream-backdrop" aria-hidden="true">
+            <img class="stream-bg-image" id="streamBgImage" src="images/netflix-bg.jpg" alt="">
+            <video class="stream-bg-video" id="streamBgVideo" autoplay muted loop playsinline hidden></video>
+            <div class="stream-scrim"></div>
+          </div>
+          <div class="stream-hero-content">
+            <div class="stream-brand">N<span>♥</span>FLIX <small> presents</small></div>
+            <p class="stream-kicker">A SPECIAL BIRTHDAY PREMIERE</p>
+            <h1>OUR LOVE<br><em>STORY</em></h1>
+            <p class="stream-description">One boy. One girl. A million little moments.<br>And a story that's still being written.</p>
+            <div class="stream-actions">
+              <button class="stream-play" id="playTrailer">▶ PLAY OUR STORY</button>
+              <label class="stream-video-btn">🎬 Use video (.mp4)<input type="file" id="streamVideoUpload" accept="video/*"></label>
+            </div>
+          </div>
+        </div>
+        <div class="stream-episodes-wrap">
+          <div class="stream-row-title">Because every moment with you is my favourite</div>
+          <div class="stream-row">
+            <div class="episode"><div class="episode-art art-one"><img src="images/memory-1.jpg" alt="Ganesh smiling by the white garden gate"></div><b>01 · The Beginning</b></div>
+            <div class="episode"><div class="episode-art art-two"><img src="images/memory-3.jpg" alt="Together in front of the yellow and white geometric wall"></div><b>02 · Silly Us</b></div>
+            <div class="episode"><div class="episode-art art-three"><img src="images/memory-2.jpg" alt="Ganesh smiling on a tree-lined street"></div><b>03 · Little Things</b></div>
+            <div class="episode"><div class="episode-art art-four"><img src="images/memory-4.jpg" alt="Close-up selfie together in warm sunlight"></div><b>04 · My Favourite</b></div>
+            <div class="episode"><div class="episode-art art-one"><img src="images/memory-5.jpg" alt="Ganesh outdoors in his dark blue shirt"></div><b>05 · Just You</b></div>
+            <div class="episode"><div class="episode-art art-two"><img src="images/memory-6.jpg" alt="Ganesh sitting on a white Yamaha R15 bike in traditional mundu"></div><b>06 · Forever Us</b></div>
+          </div>
+          <p class="stream-footer">STARRING: GANESH & HIS FAVOURITE GIRL · GENRE: ROMANCE, COMEDY & FOREVER</p>
+        </div>
+      </div>
+      <div class="center-actions"><button class="btn btn-red" data-go="final">SEE YOUR FINAL SURPRISE ♥</button></div>
+    </section>
+
+    <!-- Final -->
+    <section class="screen" id="final">
+      <div class="scrap-card final-card">
+        <div class="confetti">✦　♡　✧　♥　✦</div>
+        <p class="eyebrow">One last thing, baby</p>
+        <h1>Happy Birthday,<br><em>my favourite human.</em></h1>
+        <div class="final-photo" id="finalPhoto">Add your favourite photo together</div>
+        <label class="upload-final">＋ Choose our favourite photo<input type="file" id="finalUpload" accept="image/*"></label>
+        <p class="final-message">If I could give you one thing in life, I would give you the ability to see yourself through my eyes. Then you would know how special you are to me.</p>
+        <p class="hand-note">Today, tomorrow and always. I love you, Ganesh! ❤️</p>
+        <div class="big-heart">♥</div>
+        <button class="btn btn-red" data-go="welcome">REPLAY OUR LITTLE WORLD ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>MADE WITH ALL MY LOVE · FOR GANESH ♥</footer>
+
+  <aside class="youtube-player-panel" id="youtubePlayerPanel" aria-label="Birthday song player" hidden>
+    <div class="youtube-player-heading">
+      <span>♫ OUR SONG FOR GANESH</span>
+      <button id="closeMusic" type="button" aria-label="Close music player">×</button>
+    </div>
+    <div class="youtube-frame-wrap">
+      <iframe id="youtubePlayer" title="Birthday song for Ganesh" src="" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <p>Tap play to listen to your birthday song. ❤️</p>
+    <a href="https://youtu.be/x6cF3QHFQQ8?si=A7xBY4qQYXbiHbrN" target="_blank" rel="noopener noreferrer">Open song on YouTube ↗</a>
+  </aside>
+  <script src="script.js"></script>
+</body>
+</html>
